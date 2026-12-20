@@ -44,17 +44,32 @@ def get_commodity_summary(
         "total_records": len(prices),
         "total_markets": total_markets
     }
+
 @router.get("/market-comparison")
 def get_market_comparison(
     commodity: str,
+    state: str = None,
+    district: str = None,
     db: Session = Depends(get_db)
 ):
-    results = db.query(
+    query = db.query(
         MarketPrice.market,
         func.avg(MarketPrice.modal_price).label("average_price")
     ).filter(
         MarketPrice.commodity.ilike(commodity)
-    ).group_by(
+    )
+
+    if state:
+        query = query.filter(
+            MarketPrice.state.ilike(state)
+        )
+
+    if district:
+        query = query.filter(
+            MarketPrice.district.ilike(district)
+        )
+
+    results = query.group_by(
         MarketPrice.market
     ).order_by(
         func.avg(MarketPrice.modal_price).desc()
@@ -116,16 +131,26 @@ def get_state_comparison(
 @router.get("/price-range")
 def get_price_range(
     commodity: str,
+    state: str = None,
+    district: str = None,
     db: Session = Depends(get_db)
 ):
-    results = db.query(
+    query = db.query(
         func.avg(MarketPrice.min_price),
         func.avg(MarketPrice.max_price),
         func.avg(MarketPrice.modal_price),
         func.count(MarketPrice.id)
     ).filter(
         MarketPrice.commodity.ilike(commodity)
-    ).first()
+    )
+
+    if state:
+        query = query.filter(MarketPrice.state.ilike(state))
+
+    if district:
+        query = query.filter(MarketPrice.district.ilike(district))
+
+    results = query.first()
 
     return {
         "commodity": commodity,
@@ -138,14 +163,28 @@ def get_price_range(
 @router.get("/date-trend")
 def get_date_trend(
     commodity: str,
+    state: str = None,
+    district: str = None,
     db: Session = Depends(get_db)
 ):
-    results = db.query(
+    query = db.query(
         MarketPrice.arrival_date,
         func.avg(MarketPrice.modal_price).label("average_price")
     ).filter(
         MarketPrice.commodity.ilike(commodity)
-    ).group_by(
+    )
+
+    if state:
+        query = query.filter(
+            MarketPrice.state.ilike(state)
+        )
+
+    if district:
+        query = query.filter(
+            MarketPrice.district.ilike(district)
+        )
+
+    results = query.group_by(
         MarketPrice.arrival_date
     ).order_by(
         MarketPrice.arrival_date.asc()
@@ -158,3 +197,35 @@ def get_date_trend(
         }
         for arrival_date, average_price in results
     ]
+
+@router.get("/historical-summary")
+def get_historical_summary(
+    commodity: str,
+    state: str = None,
+    district: str = None,
+    db: Session = Depends(get_db)
+):
+    query = db.query(MarketPrice).filter(
+        MarketPrice.commodity.ilike(commodity)
+    )
+
+    if state:
+        query = query.filter(MarketPrice.state.ilike(state))
+
+    if district:
+        query = query.filter(MarketPrice.district.ilike(district))
+
+    records = query.all()
+
+    if not records:
+        return {"message": "No historical records found"}
+
+    prices = [record.modal_price for record in records]
+
+    return {
+        "commodity": commodity,
+        "total_records": len(records),
+        "average_price": round(sum(prices) / len(prices), 2),
+        "highest_price": max(prices),
+        "lowest_price": min(prices)
+    }
