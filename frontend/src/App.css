@@ -1,0 +1,165 @@
+/* Reset default browser spacing */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Overall webpage styling */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #1e293b;
+}
+
+/* React application container */
+#root {
+  min-height: 100vh;
+}
+
+/* Main dashboard layout */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar styling */
+aside {
+  width: 250px;
+  min-height: 100vh;
+  background-color: #172554;
+  color: white;
+  padding: 25px;
+}
+aside h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 35px;
+}
+
+aside nav p {
+  font-size: 14px;
+  padding: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+
+/* Main dashboard area */
+main {
+  flex: 1;
+  padding: 35px;
+}
+
+/* Statistics cards layout */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+/* Individual statistics cards */
+.stat-card {
+  background-color: white;
+  padding: 22px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* Statistics card headings */
+.stat-card h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  margin-bottom: 12px;
+}
+
+/* Statistics card values */
+.stat-card h2 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #172554;
+}
+
+/* Dashboard page heading */
+main h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #172554;
+  margin-bottom: 8px;
+}
+
+/* Dashboard subtitle */
+main > p {
+  font-size: 14px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+/* Currently selected navigation item */
+aside nav p.active {
+  background-color: #2563eb;
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+}
+
+/* Navigation hover effect */
+aside nav p:hover {
+  background-color: #263b70;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+aside h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 35px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #334574;
+}
+
+aside nav p {
+  font-size: 14px;
+  padding: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 768px) {
+
+  .app-container {
+    flex-direction: column;
+  }
+
+  aside {
+    width: 100%;
+    min-height: auto;
+  }
+
+  main {
+    padding: 20px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+.market-section {
+  background-color: white;
+  margin-top: 30px;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
