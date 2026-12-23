@@ -1,11 +1,15 @@
-
+import { useState, useEffect } from 'react'
 import './App.css'
 
 function App() {
 
+  const [selectedCommodity, setSelectedCommodity] = useState("onion")
+  const [marketPrices, setMarketPrices] = useState([])
+
   return (
     <div className="app-container">
 
+      {/* SIDEBAR */}
       <aside>
         <h2>MandiMind AI</h2>
 
@@ -20,10 +24,15 @@ function App() {
 
       </aside>
 
+
+      {/* MAIN DASHBOARD */}
       <main>
+
         <h1>Dashboard</h1>
         <p>Market Intelligence Overview</p>
 
+
+        {/* STATISTICS CARDS */}
         <section className="stats">
 
           <div className="stat-card">
@@ -48,10 +57,54 @@ function App() {
 
         </section>
 
+
+        {/* MARKET PRICES SECTION */}
         <section className="market-section">
+
           <h2>Market Prices</h2>
-           <p>Explore agricultural commodity prices across different markets.</p>
-           </section>
+
+          <p>
+            Explore agricultural commodity prices across different markets.
+          </p>
+
+        </section>
+
+
+        {/* MARKET OVERVIEW SECTION */}
+        <section className="market-overview">
+
+          <h2>Market Overview</h2>
+
+          <p>
+            Get insights into market trends and price fluctuations.
+          </p>
+
+          <label htmlFor="commodity">Select Commodity:</label>
+
+          <select id="commodity"
+            value={selectedCommodity}
+            onChange={(e) => setSelectedCommodity(e.target.value)}
+            >
+
+            <option value="select">-- Select Commodity --</option>
+            <option value="rice">Rice</option>
+            <option value="maize">Maize</option>
+            <option value="sugarcane">Sugarcane</option>
+            <option value="cotton">Cotton</option>
+            <option value="onion">Onion</option>
+            <option value="tomato">Tomato</option>
+            <option value="potato">Potato</option>
+            <option value="wheat">Wheat</option>
+            <option value="soybean">Soybean</option>
+
+          </select>
+          <p>
+             Selected Commodity: {
+               selectedCommodity.charAt(0).toUpperCase() + selectedCommodity.slice(1)
+               }
+          </p>
+
+        </section>
 
       </main>
 
