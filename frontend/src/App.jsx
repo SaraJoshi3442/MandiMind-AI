@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react'
 import './App.css'
 
@@ -6,7 +7,9 @@ function App() {
   const [selectedCommodity, setSelectedCommodity] = useState("onion")
   const [marketPrices, setMarketPrices] = useState([])
   const [loading, setLoading] = useState(false)
+  const [searchTerm, setSearchTerm] = useState("")
 
+  // FETCH MARKET PRICES FROM BACKEND
   const fetchMarketPrices = async () => {
 
     setLoading(true)
@@ -37,11 +40,13 @@ function App() {
 
   }
 
+  // FETCH DATA WHEN COMMODITY CHANGES
   useEffect(() => {
 
     fetchMarketPrices()
 
   }, [selectedCommodity])
+
 
   return (
 
@@ -49,6 +54,7 @@ function App() {
 
       {/* SIDEBAR */}
       <aside>
+
         <h2>MandiMind AI</h2>
 
         <nav>
@@ -67,6 +73,7 @@ function App() {
       <main>
 
         <h1>Dashboard</h1>
+
         <p>Market Intelligence Overview</p>
 
 
@@ -95,19 +102,6 @@ function App() {
 
         </section>
 
-
-        {/* MARKET PRICES SECTION */}
-        <section className="market-section">
-
-          <h2>Market Prices</h2>
-
-          <p>
-            Explore agricultural commodity prices across different markets.
-          </p>
-
-        </section>
-
-
         {/* MARKET OVERVIEW SECTION */}
         <section className="market-overview">
 
@@ -117,14 +111,16 @@ function App() {
             Get insights into market trends and price fluctuations.
           </p>
 
-          <label htmlFor="commodity">Select Commodity:</label>
+          <label htmlFor="commodity">
+            Select Commodity:
+          </label>
 
-          <select id="commodity"
+          <select
+            id="commodity"
             value={selectedCommodity}
             onChange={(e) => setSelectedCommodity(e.target.value)}
-            >
+          >
 
-            <option value="select">-- Select Commodity --</option>
             <option value="rice">Rice</option>
             <option value="maize">Maize</option>
             <option value="sugarcane">Sugarcane</option>
@@ -136,18 +132,98 @@ function App() {
             <option value="soybean">Soybean</option>
 
           </select>
+
+          <div className="search-box">
+
+              <input
+                type="text"
+                placeholder="Search market or district..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+               />
+
+          </div>
+
           <p>
-             Selected Commodity: {
-               selectedCommodity.charAt(0).toUpperCase() + selectedCommodity.slice(1)
-               }
+            Selected Commodity: {
+              selectedCommodity.charAt(0).toUpperCase() + selectedCommodity.slice(1)
+            }
           </p>
-          <p>Records fetched: {marketPrices.length}</p> 
+
+          <p>
+            Records fetched: {marketPrices.length}
+          </p>
+
+        </section>
+
+
+        {/* MARKET PRICES TABLE */}
+        <section className="market-section">
+
+          <h2>Market Prices</h2>
+
+          <p>
+            Explore agricultural commodity prices across different markets.
+          </p>
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Commodity</th>
+                <th>Market</th>
+                <th>District</th>
+                <th>State</th>
+                <th>Min Price</th>
+                <th>Modal Price</th>
+                <th>Max Price</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              {loading ? (
+
+                <tr>
+                  <td colSpan="7">Loading market prices...</td>
+                </tr>
+
+              ) : marketPrices.length === 0 ? (
+
+                <tr>
+                  <td colSpan="7">No market records found.</td>
+                </tr>
+
+              ) : (
+
+                marketPrices.map((price) => (
+
+                  <tr key={price.id}>
+
+                    <td>{price.commodity}</td>
+                    <td>{price.market}</td>
+                    <td>{price.district}</td>
+                    <td>{price.state}</td>
+                    <td>{price.min_price}</td>
+                    <td>{price.modal_price}</td>
+                    <td>{price.max_price}</td>
+
+                  </tr>
+
+                ))
+
+              )}
+
+            </tbody>
+
+          </table>
 
         </section>
 
       </main>
 
     </div>
+
   )
 
 }

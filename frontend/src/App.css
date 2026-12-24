@@ -202,3 +202,103 @@ aside nav p {
   color: #1e293b;
   cursor: pointer;
 }
+
+
+/* MARKET PRICES TABLE */
+
+.market-section {
+  background: #FFFFFF;
+  padding: 30px;
+  margin-top: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(35, 60, 45, 0.05);
+}
+
+
+/* MARKET PRICES TABLE */
+
+.market-section {
+  background: #FFFFFF;
+  padding: 30px;
+  margin-top: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(35, 60, 45, 0.05);
+}
+
+.market-section h2 {
+  color: #174B38;
+  margin-bottom: 8px;
+  font-size: 23px;
+}
+
+.market-section > p {
+  color: #7A857E;
+  margin-bottom: 25px;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.market-section table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.market-section th {
+  background: #F1F5F0;
+  color: #42634F;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 16px;
+  white-space: nowrap;
+}
+
+.market-section td {
+  padding: 16px;
+  font-size: 14px;
+  color: #45534A;
+  border-bottom: 1px solid #EDF0EB;
+  white-space: nowrap;
+}
+
+.market-section tbody tr:hover {
+  background: #F7F9F5;
+}
+
+.market-section tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* SEARCH BOX */
+
+.search-box {
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+
+.search-box input {
+  width: 100%;
+  max-width: 350px;
+  padding: 13px 16px;
+  border: 1px solid #DCE5DC;
+  border-radius: 9px;
+  background: #FFFFFF;
+  color: #303A34;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-box input::placeholder {
+  color: #9AA59D;
+}
+
+.search-box input:focus {
+  border-color: #174B38;
+  box-shadow: 0 0 0 3px rgba(23, 75, 56, 0.08);
+}
