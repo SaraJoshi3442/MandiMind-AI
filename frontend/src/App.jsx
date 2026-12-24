@@ -5,8 +5,46 @@ function App() {
 
   const [selectedCommodity, setSelectedCommodity] = useState("onion")
   const [marketPrices, setMarketPrices] = useState([])
+  const [loading, setLoading] = useState(false)
+
+  const fetchMarketPrices = async () => {
+
+    setLoading(true)
+
+    try {
+
+      const response = await fetch(
+        `http://127.0.0.1:8000/market-prices/?commodity=${selectedCommodity}`
+      )
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch market prices")
+      }
+
+      const data = await response.json()
+
+      setMarketPrices(data)
+
+    } catch (error) {
+
+      console.error("Error fetching market prices:", error)
+
+    } finally {
+
+      setLoading(false)
+
+    }
+
+  }
+
+  useEffect(() => {
+
+    fetchMarketPrices()
+
+  }, [selectedCommodity])
 
   return (
+
     <div className="app-container">
 
       {/* SIDEBAR */}
@@ -103,6 +141,7 @@ function App() {
                selectedCommodity.charAt(0).toUpperCase() + selectedCommodity.slice(1)
                }
           </p>
+          <p>Records fetched: {marketPrices.length}</p> 
 
         </section>
 
