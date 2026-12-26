@@ -7,6 +7,8 @@ from .models.market_price import MarketPrice
 from .routers.market_prices import router as market_prices_router
 from .routers.analytics import router as analytics_router
 
+from fastapi.middleware.cors import CORSMiddleware
+
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -17,6 +19,14 @@ app = FastAPI(
     title="MandiMind AI",
     description="Agricultural Market Intelligence and Price Prediction Platform",
     version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 

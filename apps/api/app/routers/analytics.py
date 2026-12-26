@@ -229,3 +229,26 @@ def get_historical_summary(
         "highest_price": max(prices),
         "lowest_price": min(prices)
     }
+
+
+@router.get("/dashboard-summary")
+def get_dashboard_summary(
+    db: Session = Depends(get_db)
+):
+    total_records = db.query(
+        func.count(MarketPrice.id)
+    ).scalar()
+
+    total_markets = db.query(
+        func.count(func.distinct(MarketPrice.market))
+    ).scalar()
+
+    total_commodities = db.query(
+        func.count(func.distinct(MarketPrice.commodity))
+    ).scalar()
+
+    return {
+        "total_records": total_records,
+        "total_markets": total_markets,
+        "total_commodities": total_commodities
+    }
