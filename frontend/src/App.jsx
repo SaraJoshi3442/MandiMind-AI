@@ -10,6 +10,7 @@ function App() {
   const [loading, setLoading] = useState(false)
   const [searchTerm, setSearchTerm] = useState("")
   const [activePage, setActivePage] = useState("Overview")
+  const [commodities, setCommodities] = useState([])
 
   const [dashboardStats, setDashboardStats] = useState({
   total_records: 0,
@@ -77,6 +78,24 @@ function App() {
   fetchDashboardStats()
 }, [])
 
+useEffect(() => {
+  const fetchCommodities = async () => {
+    try {
+      const response = await fetch(
+        "http://127.0.0.1:8000/analytics/commodity-distribution"
+      )
+
+      const data = await response.json()
+
+      setCommodities(data)
+
+    } catch (error) {
+      console.error("Error fetching commodities:", error)
+    }
+  }
+
+  fetchCommodities()
+}, [])
 
   return (
 
@@ -189,21 +208,16 @@ function App() {
             <label>Select Commodity</label>
 
             <select
-              value={selectedCommodity}
+               value={selectedCommodity}
               onChange={(e) => setSelectedCommodity(e.target.value)}
             >
 
-              <option value="onion">Onion</option>
-              <option value="potato">Potato</option>
-              <option value="tomato">Tomato</option>
-              <option value="chili">Chili</option>
-              <option value="garlic">Garlic</option>
-              <option value="ginger">Ginger</option>
-              <option value="coriander">Coriander</option>
-              <option value="cabbage">Cabbage</option>
-              <option value="cauliflower">Cauliflower</option>
-
-
+              {commodities.map((item) => (
+              <option key={item.commodity} value={item.commodity}>
+              {item.commodity}
+              </option>
+         ))}
+ 
             </select>
 
 
