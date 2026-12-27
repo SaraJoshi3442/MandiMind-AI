@@ -8,7 +8,7 @@
 /* Overall webpage styling */
 body {
   font-family: Arial, sans-serif;
-  background-color: #f4f6f9;
+  background-color: #F2EFE6;
   color: #1e293b;
 }
 
@@ -27,7 +27,7 @@ body {
 aside {
   width: 250px;
   min-height: 100vh;
-  background-color: #172554;
+  background-color: #102F27;
   color: white;
   padding: 25px;
 }
@@ -50,27 +50,29 @@ main {
   padding: 35px;
 }
 
+
 /* Statistics cards layout */
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
-  margin-top: 30px;
+  margin-top: 20px;
 }
 
 /* Individual statistics cards */
 .stat-card {
   background-color: white;
-  padding: 22px;
-  border-radius: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  padding: 26px;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(16, 47, 39, 0.08);
+  border: 1px solid #E2E8DF;
 }
 
 /* Statistics card headings */
 .stat-card h3 {
   font-size: 14px;
   font-weight: 500;
-  color: #64748b;
+  color: #64766D;
   margin-bottom: 12px;
 }
 
@@ -78,20 +80,20 @@ main {
 .stat-card h2 {
   font-size: 26px;
   font-weight: 700;
-  color: #172554;
+  color: #102F27;
 }
 
 /* Dashboard page heading */
 main h1 {
-  font-size: 28px;
+  font-size: 34px;
   font-weight: 700;
-  color: #172554;
+  color: #174B38;
   margin-bottom: 8px;
 }
 
 /* Dashboard subtitle */
 main > p {
-  font-size: 14px;
+  font-size: 20px;
   color: #64748b;
   margin-top: 4px;
 }
@@ -105,7 +107,7 @@ main > p {
 
 /* Currently selected navigation item */
 aside nav p.active {
-  background-color: #2563eb;
+  background-color: #174B38;
   border-radius: 6px;
   color: white;
   font-weight: 600;
@@ -113,7 +115,7 @@ aside nav p.active {
 
 /* Navigation hover effect */
 aside nav p:hover {
-  background-color: #263b70;
+  background-color: #263B34;
   border-radius: 6px;
   transition: background-color 0.2s ease;
 }
@@ -301,4 +303,21 @@ aside nav p {
 .search-box input:focus {
   border-color: #174B38;
   box-shadow: 0 0 0 3px rgba(23, 75, 56, 0.08);
+}
+
+.commodity-distribution {
+  margin-top: 30px;
+  background-color: #FFFFFF;
+  padding: 25px;
+  border-radius: 14px;
+}
+
+.commodity-distribution h2 {
+  color: #174B38;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.commodity-distribution div {
+  margin-top: 20px;
 }

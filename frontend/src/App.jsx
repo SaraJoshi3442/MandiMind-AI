@@ -172,20 +172,31 @@ useEffect(() => {
             <section className="stats">
 
               <div className="stat-card">
-  <h3>Total Records</h3>
-  <h2>{dashboardStats.total_records.toLocaleString("en-IN")}</h2>
-</div>
+              <h3>Total Records</h3>
+              <h2>{dashboardStats.total_records.toLocaleString("en-IN")}</h2>
+              </div>
 
-<div className="stat-card">
-  <h3>Markets Covered</h3>
-  <h2>{dashboardStats.total_markets.toLocaleString("en-IN")}</h2>
-</div>
+              <div className="stat-card">
+              <h3>Markets Covered</h3>
+              <h2>{dashboardStats.total_markets.toLocaleString("en-IN")}</h2>
+              </div>
 
-<div className="stat-card">
-  <h3>Commodities</h3>
-  <h2>{dashboardStats.total_commodities.toLocaleString("en-IN")}</h2>
-</div>
+              <div className="stat-card">
+              <h3>Commodities</h3>
+              <h2>{dashboardStats.total_commodities.toLocaleString("en-IN")}</h2>
+              </div>
 
+              </section>
+
+              <section className= "commodity-distribution">
+                <h2>Commodity Distribution</h2> 
+                <p>Explore agricultural commodities across different markets.</p>
+
+                <div className="commodity-chart">
+
+                  <h3>Top Commodities by Records</h3>
+
+                </div>
               </section>
 
               </main>
