@@ -11,6 +11,7 @@ function App() {
   const [searchTerm, setSearchTerm] = useState("")
   const [activePage, setActivePage] = useState("Overview")
   const [commodities, setCommodities] = useState([])
+  const [recentPrices, setRecentPrices] = useState([])
 
   const [dashboardStats, setDashboardStats] = useState({
     total_records: 0,
@@ -108,6 +109,20 @@ function App() {
 
   }, [])
 
+  // FETCH RECENT MARKET ACTIVITY
+  useEffect(() => {
+
+    fetch("http://127.0.0.1:8000/market-prices/?sort_by=date&limit=5")
+      .then((response) => response.json())
+      .then((data) => {
+        setRecentPrices(data)
+      })
+      .catch((error) => {
+        console.error("Error fetching recent prices:", error)
+      })
+
+  }, [])
+
   return (
 
     <div className="app-container">
@@ -168,9 +183,33 @@ function App() {
       {/* MAIN CONTENT */}
       <main>
 
-        <h1>{activePage}</h1>
+        {/* OVERVIEW HERO */}
+        {activePage === "Overview" && (
 
-        <p>Market Intelligence Overview</p>
+          <section className="overview-hero">
+
+            <div className="hero-content">
+
+              <span className="hero-label">
+                AGRICULTURAL INTELLIGENCE PLATFORM
+              </span>
+
+              <h2>Smarter Insights for a Growing India.</h2>
+
+              <p>
+                Explore agricultural markets, track commodity prices
+                and discover insights from market data.
+              </p>
+
+            </div>
+
+          </section>
+
+        )}
+
+        <h2 className="section-heading">
+          Market Intelligence Overview
+        </h2>
 
         {/* OVERVIEW PAGE */}
         {activePage === "Overview" && (
@@ -182,68 +221,140 @@ function App() {
 
               <div className="stat-card">
                 <h3>Total Records</h3>
-                <h2>{dashboardStats.total_records.toLocaleString("en-IN")}</h2>
+                <h2>
+                  {dashboardStats.total_records.toLocaleString("en-IN")}
+                </h2>
               </div>
 
               <div className="stat-card">
                 <h3>Markets Covered</h3>
-                <h2>{dashboardStats.total_markets.toLocaleString("en-IN")}</h2>
+                <h2>
+                  {dashboardStats.total_markets.toLocaleString("en-IN")}
+                </h2>
               </div>
 
               <div className="stat-card">
                 <h3>Commodities</h3>
-                <h2>{dashboardStats.total_commodities.toLocaleString("en-IN")}</h2>
+                <h2>
+                  {dashboardStats.total_commodities.toLocaleString("en-IN")}
+                </h2>
               </div>
 
             </section>
 
-            {/* COMMODITY DISTRIBUTION */}
-            <section className="commodity-distribution">
+            {/* OVERVIEW GRID */}
+            <div className="overview-grid">
 
-              <h2>Commodity Distribution</h2>
+              {/* COMMODITY DISTRIBUTION */}
+              <section className="commodity-distribution">
 
-              <p>
-                Explore agricultural commodities across different markets.
-              </p>
+                <h2>Commodity Distribution</h2>
 
-              <div className="commodity-chart">
+                <p>
+                  Explore agricultural commodities across different markets.
+                </p>
 
-                <h3>Top Commodities by Records</h3>
+                <div className="commodity-chart">
 
-                {commodities.slice(0, 8).map((item) => (
+                  <h3>Top Commodities by Records</h3>
 
-                  <div className="commodity-row" key={item.commodity}>
+                  {commodities.slice(0, 5).map((item) => (
 
-                    <div className="commodity-info">
+                    <div className="commodity-row" key={item.commodity}>
 
-                      <span>{item.commodity}</span>
+                      <div className="commodity-info">
 
-                      <span>
-                        {item.total_records.toLocaleString("en-IN")} records
-                      </span>
+                        <span>{item.commodity}</span>
+
+                        <span>
+                          {item.total_records.toLocaleString("en-IN")} records
+                        </span>
+
+                      </div>
+
+                      <div className="bar-background">
+
+                        <div
+                          className="bar-fill"
+                          style={{
+                            width: `${
+                              commodities.length > 0
+                                ? (item.total_records / commodities[0].total_records) * 100
+                                : 0
+                            }%`,
+                            height: "12px",
+                            background: "linear-gradient(90deg, #174B38, #4D8B68)",
+                          }}
+                        ></div>
+
+                      </div>
 
                     </div>
 
-                    <div className="bar-background">
+                  ))}
 
-                      <div
-                        className="bar-fill"
-                        style={{
-                          width: `${(item.total_records / commodities[0].total_records) * 100}%`,
-                          height: "12px",
-                          background: "linear-gradient(90deg, #174B38, #4D8B68)",
-                        }}
-                      ></div>
+                </div>
 
-                    </div>
+              </section>
 
-                  </div>
+              {/* RECENT MARKET ACTIVITY */}
+              <section className="commodity-distribution recent-activity">
 
-                ))}
+                <h2>Recent Market Activity</h2>
 
-              </div>
+                <p>
+                  Latest agricultural market price records.
+                </p>
 
-            </section>
+                <div className="table-container">
+
+                  <table>
+
+                    <thead>
+                      <tr>
+                        <th>Commodity</th>
+                        <th>Market</th>
+                        <th>Modal Price</th>
+                        <th>Arrival Date</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+
+                      {recentPrices.length === 0 ? (
+
+                        <tr>
+                          <td colSpan="4">
+                            Loading recent market activity...
+                          </td>
+                        </tr>
+
+                      ) : (
+
+                        recentPrices.map((price) => (
+
+                          <tr key={price.id}>
+
+                            <td>{price.commodity}</td>
+                            <td>{price.market}</td>
+                            <td>₹{price.modal_price}</td>
+                            <td>{price.arrival_date}</td>
+
+                          </tr>
+
+                        ))
+
+                      )}
+
+                    </tbody>
+
+                  </table>
+
+                </div>
+
+              </section>
+
+            </div>
 
           </>
 

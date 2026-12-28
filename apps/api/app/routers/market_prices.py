@@ -25,6 +25,7 @@ def get_market_prices(
     skip: int = Query(0, ge=0),
     limit: int = Query(20, ge=1, le=100),
     sort_order: str = Query("asc", pattern="^(asc|desc)$"),
+    sort_by: str = Query("price", pattern="^(price|date)$"),
     start_date: str = None,
     end_date: str = None,
     db: Session = Depends(get_db)
@@ -55,7 +56,9 @@ def get_market_prices(
     if market:
         query = query.filter(MarketPrice.market.ilike(f"%{market}%"))
 
-    if sort_order == "asc":
+    if sort_by == "date":
+        query = query.order_by(MarketPrice.arrival_date.desc())
+    elif sort_order == "asc":
         query = query.order_by(MarketPrice.modal_price.asc())
     elif sort_order == "desc":
         query = query.order_by(MarketPrice.modal_price.desc())
