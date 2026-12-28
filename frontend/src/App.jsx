@@ -13,10 +13,10 @@ function App() {
   const [commodities, setCommodities] = useState([])
 
   const [dashboardStats, setDashboardStats] = useState({
-  total_records: 0,
-  total_markets: 0,
-  total_commodities: 0
-})
+    total_records: 0,
+    total_markets: 0,
+    total_commodities: 0
+  })
 
   // FILTER MARKET DATA
   const filteredPrices = marketPrices.filter((price) =>
@@ -40,7 +40,6 @@ function App() {
       }
 
       const data = await response.json()
-
       setMarketPrices(data)
 
     } catch (error) {
@@ -59,43 +58,55 @@ function App() {
     fetchMarketPrices()
   }, [selectedCommodity])
 
+  // FETCH DASHBOARD STATISTICS
   useEffect(() => {
-  const fetchDashboardStats = async () => {
-    try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/analytics/dashboard-summary"
-      )
 
-      const data = await response.json()
+    const fetchDashboardStats = async () => {
 
-      setDashboardStats(data)
+      try {
 
-    } catch (error) {
-      console.error("Error fetching dashboard statistics:", error)
+        const response = await fetch(
+          "http://127.0.0.1:8000/analytics/dashboard-summary"
+        )
+
+        const data = await response.json()
+        setDashboardStats(data)
+
+      } catch (error) {
+
+        console.error("Error fetching dashboard statistics:", error)
+
+      }
     }
-  }
 
-  fetchDashboardStats()
-}, [])
+    fetchDashboardStats()
 
-useEffect(() => {
-  const fetchCommodities = async () => {
-    try {
-      const response = await fetch(
-        "http://127.0.0.1:8000/analytics/commodity-distribution"
-      )
+  }, [])
 
-      const data = await response.json()
+  // FETCH COMMODITY DISTRIBUTION
+  useEffect(() => {
 
-      setCommodities(data)
+    const fetchCommodities = async () => {
 
-    } catch (error) {
-      console.error("Error fetching commodities:", error)
+      try {
+
+        const response = await fetch(
+          "http://127.0.0.1:8000/analytics/commodity-distribution"
+        )
+
+        const data = await response.json()
+        setCommodities(data)
+
+      } catch (error) {
+
+        console.error("Error fetching commodities:", error)
+
+      }
     }
-  }
 
-  fetchCommodities()
-}, [])
+    fetchCommodities()
+
+  }, [])
 
   return (
 
@@ -154,7 +165,6 @@ useEffect(() => {
 
       </aside>
 
-
       {/* MAIN CONTENT */}
       <main>
 
@@ -162,44 +172,80 @@ useEffect(() => {
 
         <p>Market Intelligence Overview</p>
 
-
         {/* OVERVIEW PAGE */}
         {activePage === "Overview" && (
 
-          <main>
+          <>
 
             {/* STATISTICS CARDS */}
             <section className="stats">
 
               <div className="stat-card">
-              <h3>Total Records</h3>
-              <h2>{dashboardStats.total_records.toLocaleString("en-IN")}</h2>
+                <h3>Total Records</h3>
+                <h2>{dashboardStats.total_records.toLocaleString("en-IN")}</h2>
               </div>
 
               <div className="stat-card">
-              <h3>Markets Covered</h3>
-              <h2>{dashboardStats.total_markets.toLocaleString("en-IN")}</h2>
+                <h3>Markets Covered</h3>
+                <h2>{dashboardStats.total_markets.toLocaleString("en-IN")}</h2>
               </div>
 
               <div className="stat-card">
-              <h3>Commodities</h3>
-              <h2>{dashboardStats.total_commodities.toLocaleString("en-IN")}</h2>
+                <h3>Commodities</h3>
+                <h2>{dashboardStats.total_commodities.toLocaleString("en-IN")}</h2>
               </div>
 
-              </section>
+            </section>
 
-              <section className= "commodity-distribution">
-                <h2>Commodity Distribution</h2> 
-                <p>Explore agricultural commodities across different markets.</p>
+            {/* COMMODITY DISTRIBUTION */}
+            <section className="commodity-distribution">
 
-                <div className="commodity-chart">
+              <h2>Commodity Distribution</h2>
 
-                  <h3>Top Commodities by Records</h3>
+              <p>
+                Explore agricultural commodities across different markets.
+              </p>
 
-                </div>
-              </section>
+              <div className="commodity-chart">
 
-              </main>
+                <h3>Top Commodities by Records</h3>
+
+                {commodities.slice(0, 8).map((item) => (
+
+                  <div className="commodity-row" key={item.commodity}>
+
+                    <div className="commodity-info">
+
+                      <span>{item.commodity}</span>
+
+                      <span>
+                        {item.total_records.toLocaleString("en-IN")} records
+                      </span>
+
+                    </div>
+
+                    <div className="bar-background">
+
+                      <div
+                        className="bar-fill"
+                        style={{
+                          width: `${(item.total_records / commodities[0].total_records) * 100}%`,
+                          height: "12px",
+                          background: "linear-gradient(90deg, #174B38, #4D8B68)",
+                        }}
+                      ></div>
+
+                    </div>
+
+                  </div>
+
+                ))}
+
+              </div>
+
+            </section>
+
+          </>
 
         )}
 
@@ -214,23 +260,23 @@ useEffect(() => {
               Explore agricultural commodity prices across different markets.
             </p>
 
-
             {/* COMMODITY SELECTION */}
             <label>Select Commodity</label>
 
             <select
-               value={selectedCommodity}
+              value={selectedCommodity}
               onChange={(e) => setSelectedCommodity(e.target.value)}
             >
 
               {commodities.map((item) => (
-              <option key={item.commodity} value={item.commodity}>
-              {item.commodity}
-              </option>
-         ))}
- 
-            </select>
 
+                <option key={item.commodity} value={item.commodity}>
+                  {item.commodity}
+                </option>
+
+              ))}
+
+            </select>
 
             {/* SEARCH BOX */}
             <div className="search-box">
@@ -244,12 +290,10 @@ useEffect(() => {
 
             </div>
 
-
             {/* RECORD COUNT */}
             <p>
               Records found: {filteredPrices.length}
             </p>
-
 
             {/* MARKET PRICES TABLE */}
             <div className="table-container">
@@ -269,7 +313,6 @@ useEffect(() => {
                   </tr>
 
                 </thead>
-
 
                 <tbody>
 
@@ -324,7 +367,6 @@ useEffect(() => {
     </div>
 
   )
-
 }
 
 export default App
